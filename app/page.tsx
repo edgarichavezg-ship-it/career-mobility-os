@@ -46,9 +46,9 @@ export default function Home() {
 
         <Link
           href="/assessment"
-          className="mt-14 inline-block bg-gradient-to-r from-blue-600 to-purple-700 text-white px-10 py-5 rounded-2xl text-xl font-semibold hover:scale-105 transition"
+          className="mt-14 inline-block bg-gradient-to-r from-blue-600 to-purple-700 text-white px-10 py-5 rounded-2xl text-xl font-semibold hover:scale-105 transition no-underline"
         >
-          Start Your Assessment →
+          <span>Start Your Assessment →</span>
         </Link>
 
         <p className="mt-6 text-gray-500">

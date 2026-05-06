@@ -1,117 +1,183 @@
 "use client"
 
 import { useState } from "react"
+import { useRouter } from "next/navigation"
+
+const steps = [
+  {
+    title: "What's your educational background?",
+    subtitle: "Help us understand your academic foundation",
+    options: [
+      "High School",
+      "Bachelor's Degree",
+      "Master's Degree",
+      "MBA",
+      "PhD",
+      "Professional Certification",
+    ],
+  },
+
+  {
+    title: "Which industry are you targeting?",
+    subtitle: "Select your primary career focus",
+    options: [
+      "Consulting",
+      "Finance",
+      "Technology",
+      "Healthcare",
+      "Strategy",
+      "Entrepreneurship",
+    ],
+  },
+
+  {
+    title: "What is your experience level?",
+    subtitle: "Help us personalize your opportunities",
+    options: [
+      "Student",
+      "0-2 Years",
+      "3-5 Years",
+      "6-10 Years",
+      "10+ Years",
+    ],
+  },
+
+  {
+    title: "Which region are you targeting?",
+    subtitle: "Choose your preferred market",
+    options: [
+      "United States",
+      "United Kingdom",
+      "Europe",
+      "Middle East",
+      "Asia-Pacific",
+      "Global Opportunities",
+    ],
+  },
+
+  {
+    title: "What matters most to you?",
+    subtitle: "Select your highest priority",
+    options: [
+      "High Salary",
+      "Visa Sponsorship",
+      "Career Growth",
+      "Work-Life Balance",
+      "Prestige",
+      "Entrepreneurial Opportunities",
+    ],
+  },
+]
 
 export default function AssessmentPage() {
-  const [step, setStep] = useState(1)
+  const [currentStep, setCurrentStep] = useState(0)
+  const [selectedOption, setSelectedOption] = useState("")
 
-  const [selectedEducation, setSelectedEducation] = useState<string[]>([])
+  const router = useRouter()
 
-  const educationOptions = [
-    "High School",
-    "Bachelor's Degree",
-    "Master's Degree",
-    "MBA",
-    "PhD",
-    "Professional Certification",
-  ]
+  const step = steps[currentStep]
 
-  function toggleEducation(option: string) {
-    if (selectedEducation.includes(option)) {
-      setSelectedEducation(
-        selectedEducation.filter((item) => item !== option)
-      )
+  const progress = ((currentStep + 1) / steps.length) * 100
+
+  function handleContinue() {
+    if (currentStep < steps.length - 1) {
+      setCurrentStep(currentStep + 1)
+      setSelectedOption("")
     } else {
-      setSelectedEducation([...selectedEducation, option])
+      router.push('results')
     }
   }
 
-  const progress = (step / 5) * 100
+  function handleBack() {
+    if (currentStep > 0) {
+      setCurrentStep(currentStep - 1)
+      setSelectedOption("")
+    }
+  }
 
   return (
-    <main className="min-h-screen bg-[#f8f8fb] flex items-center justify-center px-6">
+    <main className="min-h-screen bg-[#f8f8fb] flex items-center justify-center px-6 py-10">
       
       <div className="w-full max-w-3xl">
-
+        
         {/* Progress */}
         <div className="flex justify-between text-gray-500 mb-3">
-          <span>Step {step} of 5</span>
-          <span>{progress}%</span>
+          <span>
+            Step {currentStep + 1} of {steps.length}
+          </span>
+
+          <span>{Math.round(progress)}%</span>
         </div>
 
         <div className="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-blue-600 to-purple-600 transition-all"
+            className="h-full bg-gradient-to-r from-blue-600 to-purple-600 transition-all duration-500"
             style={{ width: `${progress}%` }}
-          />
+          ></div>
         </div>
 
         {/* Card */}
         <div className="mt-8 bg-white rounded-3xl border border-gray-200 shadow-lg p-10">
+          
+          <h1 className="text-4xl font-bold text-gray-900">
+            {step.title}
+          </h1>
 
-          {/* STEP 1 */}
-          {step === 1 && (
-            <>
-              <h1 className="text-4xl font-bold text-gray-900">
-                What's your educational background?
-              </h1>
+          <p className="mt-3 text-gray-500 text-lg">
+            {step.subtitle}
+          </p>
 
-              <p className="mt-3 text-gray-500 text-lg">
-                Select all that apply
-              </p>
+          {/* Options */}
+          <div className="mt-10 space-y-5">
+            
+            {step.options.map((option) => (
+              <button
+                key={option}
+                onClick={() => setSelectedOption(option)}
+                className={`w-full text-left border rounded-2xl px-6 py-5 text-xl font-medium transition
+                  
+                  ${
+                    selectedOption === option
+                      ? "border-purple-600 bg-purple-50 text-purple-700"
+                      : "border-gray-300 hover:border-purple-400 hover:bg-purple-50"
+                  }
+                `}
+              >
+                {option}
+              </button>
+            ))}
 
-              <div className="mt-10 space-y-5">
-                {educationOptions.map((option) => {
-                  const selected =
-                    selectedEducation.includes(option)
-
-                  return (
-                    <button
-                      key={option}
-                      onClick={() => toggleEducation(option)}
-                      className={`w-full text-left border rounded-2xl px-6 py-5 text-xl font-medium transition ${
-                        selected
-                          ? "border-purple-600 bg-purple-50 text-purple-700"
-                          : "border-gray-300 hover:border-purple-400"
-                      }`}
-                    >
-                      {option}
-                    </button>
-                  )
-                })}
-              </div>
-            </>
-          )}
-
-          {/* STEP 2 PLACEHOLDER */}
-          {step === 2 && (
-            <>
-              <h1 className="text-4xl font-bold">
-                How many years of work experience do you have?
-              </h1>
-
-              <p className="mt-3 text-gray-500 text-lg">
-                Include internships and full-time roles
-              </p>
-            </>
-          )}
+          </div>
 
           {/* Footer */}
           <div className="mt-12 pt-8 border-t border-gray-200 flex items-center justify-between">
-
+            
             <button
-              onClick={() => setStep(step - 1)}
-              disabled={step === 1}
-              className="text-gray-400 text-lg disabled:opacity-30"
+              onClick={handleBack}
+              className={`text-lg ${
+                currentStep === 0
+                  ? "text-gray-300"
+                  : "text-gray-500 hover:text-black"
+              }`}
             >
               ← Back
             </button>
 
             <button
-              onClick={() => setStep(step + 1)}
-              className="bg-gradient-to-r from-blue-600 to-purple-700 text-white px-8 py-4 rounded-2xl text-lg font-semibold hover:scale-105 transition"
+              onClick={handleContinue}
+              disabled={!selectedOption}
+              className={`px-8 py-4 rounded-2xl text-lg font-semibold transition
+              
+                ${
+                  selectedOption
+                    ? "bg-gradient-to-r from-blue-600 to-purple-700 text-white hover:scale-105"
+                    : "bg-gray-200 text-gray-400 cursor-not-allowed"
+                }
+              `}
             >
-              Continue →
+              {currentStep === steps.length - 1
+                ? "Complete Assessment →"
+                : "Continue →"}
             </button>
 
           </div>
