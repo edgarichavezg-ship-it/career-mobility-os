@@ -1,3 +1,4 @@
+import Link from "next/link"
 import FeatureCard from "@/components/FeatureCard"
 
 export default function Home() {
@@ -43,9 +44,12 @@ export default function Home() {
           to success in consulting, finance, tech, and strategy roles.
         </p>
 
-        <button className="mt-14 bg-gradient-to-r from-blue-600 to-purple-700 text-white px-10 py-5 rounded-2xl text-xl font-semibold hover:scale-105 transition">
+        <Link
+          href="/assessment"
+          className="mt-14 inline-block bg-gradient-to-r from-blue-600 to-purple-700 text-white px-10 py-5 rounded-2xl text-xl font-semibold hover:scale-105 transition"
+        >
           Start Your Assessment →
-        </button>
+        </Link>
 
         <p className="mt-6 text-gray-500">
           Free assessment • No credit card required • 5 minutes to complete
